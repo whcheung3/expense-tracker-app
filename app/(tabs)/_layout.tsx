@@ -1,4 +1,4 @@
-import { Tabs } from 'expo-router';
+import { Tabs, router } from 'expo-router';
 import { View, useWindowDimensions, Platform, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -82,24 +82,21 @@ export default function TabLayout() {
             </View>
           ),
           tabBarLabel: () => null,
-          tabBarButton: (props) => {
-            const { ref, ...rest } = props as any;
-            return (
-              <Pressable
-                {...rest}
-                hitSlop={{ top: 24, bottom: 24, left: 16, right: 16 }}
-                style={[
-                  props.style,
-                  {
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                  },
-                ]}
-              >
-                {props.children}
-              </Pressable>
-            );
-          },
+          tabBarButton: (props) => (
+            <Pressable
+              onPress={() => router.navigate('/add')}
+              hitSlop={{ top: 24, bottom: 24, left: 16, right: 16 }}
+              style={[
+                props.style,
+                {
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                },
+              ]}
+            >
+              {props.children}
+            </Pressable>
+          ),
         }}
       />
 
