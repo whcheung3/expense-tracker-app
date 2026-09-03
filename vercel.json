@@ -1,11 +1,7 @@
 {
   "buildCommand": "expo export --platform web",
   "outputDirectory": "dist",
-  "cleanUrls": true,
   "framework": null,
-  "proxy": {
-    "entrypoint": "proxy.ts"
-  },
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
   "headers": [
     {
