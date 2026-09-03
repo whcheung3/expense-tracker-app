@@ -42,6 +42,10 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock')
 );
 
+jest.mock('@vercel/analytics/react', () => ({
+  Analytics: () => null,
+}));
+
 // ---------------------------------------------------------------------------
 // jsdom gaps the app relies on
 // ---------------------------------------------------------------------------

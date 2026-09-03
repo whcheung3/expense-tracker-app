@@ -4,6 +4,7 @@ import { View, useWindowDimensions, Platform } from 'react-native';
 import Sidebar from '@/components/Sidebar';
 import { ToastContainer } from '@/components/ToastContainer';
 import { useAppStore } from '@/lib/app-store';
+import { Analytics } from '@vercel/analytics/react';
 import '../global.css';
 
 export default function RootLayout() {
@@ -32,6 +33,7 @@ export default function RootLayout() {
       <View className="flex-1 bg-[#FAF8F5] h-full overflow-y-auto">
         <Slot />
       </View>
+      {Platform.OS === 'web' && <Analytics />}
     </View>
   );
 }
