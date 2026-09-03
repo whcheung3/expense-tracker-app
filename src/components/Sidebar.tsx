@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 import { TabulateLogo } from './TabulateLogo';
+import { useAuthLockStore } from '@/lib/auth-lock-store';
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -109,6 +110,24 @@ export default function Sidebar() {
             );
           })}
         </View>
+      </View>
+
+      {/* Footer Lock Vault Button */}
+      <View className="mt-auto pt-4 border-t border-stone-200/60">
+        <AppPressable
+          onPress={() => useAuthLockStore.getState().lockApp()}
+          accessibilityLabel="Lock Vault"
+          className={`flex-row items-center py-2.5 rounded-2xl hover:bg-stone-200/50 transition-colors ${
+            isCollapsed ? 'justify-center px-0' : 'px-3.5'
+          }`}
+        >
+          <Ionicons name="lock-closed-outline" size={18} color="#64748B" />
+          {!isCollapsed && (
+            <Text className="ml-3 text-xs font-semibold text-slate-600 whitespace-nowrap">
+              Lock Vault
+            </Text>
+          )}
+        </AppPressable>
       </View>
     </View>
   );

@@ -19,6 +19,9 @@ import { Tabs, redirectSpy } from '@harness/mocks/expo-router';
 import { fakeSupabase } from '@harness/fake-supabase';
 import { appState } from '@harness/store-utils';
 import { toast } from '@/lib/toast-store';
+import { useAuthLockStore } from '@/lib/auth-lock-store';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { seedDb } from '@harness/fixtures';
 
 const DESKTOP_WIDTH = 1280;
 /** One pixel under the sidebar's `width >= 768` breakpoint. */
@@ -94,6 +97,18 @@ describe('RootLayout', () => {
     });
 
     expect(screen.getByText('Card added to wallet')).toBeInTheDocument();
+  });
+
+  it('locks the application behind MasterPasswordGate and prevents database fetch when locked', async () => {
+    await AsyncStorage.clear();
+    useAuthLockStore.setState({ isUnlocked: false, isLoading: false });
+    fakeSupabase.reset(seedDb());
+
+    await renderScreen(<RootLayout />);
+
+    expect(screen.getByText('Household Master Passcode')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Enter password...')).toBeInTheDocument();
+    expect(fakeSupabase.countQueries('users', 'select')).toBe(0);
   });
 });
 

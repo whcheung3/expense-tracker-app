@@ -99,11 +99,27 @@ beforeEach(() => {
   const { clearApiCaches } = require('./api-utils');
 
   const { resetRouterMock } = require('./mocks/expo-router');
+  const { useAuthLockStore, AUTH_STORAGE_KEY, AUTH_LOCKOUT_KEY, AUTH_DURATION_MS } = require('@/lib/auth-lock-store');
+  const AsyncStorage = require('@react-native-async-storage/async-storage');
+  process.env.EXPO_PUBLIC_APP_PASSWORD = process.env.EXPO_PUBLIC_APP_PASSWORD || 'test-secret-password-123';
 
   fakeSupabase.reset(seedDb());
   clearApiCaches();
   resetAppStore();
   resetRouterMock();
+  AsyncStorage.setItem(
+    AUTH_STORAGE_KEY,
+    JSON.stringify({ authenticated: true, expiresAt: Date.now() + AUTH_DURATION_MS })
+  );
+  AsyncStorage.removeItem(AUTH_LOCKOUT_KEY);
+  useAuthLockStore.setState({
+    isUnlocked: true,
+    isLoading: false,
+    error: null,
+    failedAttempts: 0,
+    cooldownUntil: null,
+    cooldownRemaining: 0,
+  });
 });
 
 afterEach(() => {

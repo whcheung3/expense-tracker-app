@@ -3,6 +3,7 @@ import { View, Text } from 'react-native';
 import { AppPressable } from './AppPressable';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { useAuthLockStore } from '@/lib/auth-lock-store';
 
 interface HeaderProps {
   title?: string;
@@ -58,6 +59,15 @@ export function Header({
         </View>
       ) : showActions ? (
         <View className="shrink-0 flex-row items-center gap-2">
+          <AppPressable
+            onPress={() => useAuthLockStore.getState().lockApp()}
+            accessibilityLabel="Lock App"
+            haptic="selection"
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            className="p-2 rounded-full hover:bg-stone-100 transition-colors cursor-pointer"
+          >
+            <Ionicons name="lock-closed-outline" size={16} color="#64748B" />
+          </AppPressable>
           <AppPressable
             onPress={() => router.navigate('/add')}
             haptic="medium"
