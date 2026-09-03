@@ -24,12 +24,12 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --legacy-peer-deps
 
       - name: Typecheck
         run: npm run typecheck
 
-      # The suite pins its own timezone in test/global-setup.js, so the runner's
+      # The suite pins its own timezone in tests/harness/global-setup.js, so the runner's
       # UTC clock cannot shift the local-noon dates the date helpers build.
       - name: Test
         run: npm run test:coverage -- --ci --maxWorkers=2
